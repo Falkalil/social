@@ -2,7 +2,7 @@
 const CACHE = 'social6-book-v1';
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./precache.json", "./fonts/tajawal.css", "./index.html", "./js/addons/controls/OrbitControls.js", "./js/app.js", "./js/data.js", "./js/kit3d.js", "./js/lesson.js", "./js/models.js", "./js/offline.js", "./js/practice.js", "./js/three.module.min.js", "./lessons/fonts/tajawal.css", "./lessons/index.html", "./lessons/js/app.js", "./lessons/js/data.js", "./lessons/js/kit.js", "./lessons/js/nafes.js", "./lessons/js/play.js", "./lessons/js/tts.js", "./lessons/js/units/index.js", "./lessons/js/units/u1.js", "./lessons/js/units/u2.js", "./lessons/js/units/u3.js", "./lessons/js/units/u4.js"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(CORE.map(u => c.add(u)))).then(() => self.skipWaiting())); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith(CACHE.replace(/v\d+$/, '')) && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
   e.respondWith(caches.match(r, { ignoreSearch: true }).then(hit => hit || fetch(r).then(res => {
