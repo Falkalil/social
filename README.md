@@ -8,4 +8,11 @@
 - تطبيقات أندرويد: `download/social4.apk` … `download/social6.apk`
 - النسخ غير المتصلة (ملف واحد): `download/`
 
+## الجزء الثاني (الفصل الدراسي الثاني)
+
+- الصف الرابع: `grade4-s2/` — https://falkalil.github.io/social/grade4-s2/ (ص ١١٠–٢٢٨: الوحدات ٥–٩)
+- الصف الخامس: `grade5-s2/` — https://falkalil.github.io/social/grade5-s2/ (ص ١٠٢–١٧٩: الوحدات ٥–٨)
+- الصف السادس: `grade6-s2/` — https://falkalil.github.io/social/grade6-s2/ (ص ١٠٨–١٩٠: الوحدات ٥–٨)
+- تطبيقات أندرويد والنسخ غير المتصلة للجزء الثاني في الفرع `downloads` (المجلد `download/`): `social4-s2.apk` … `social6-s2.apk` و`social4-s2-offline.zip` …
+
 تصميم: أ. فهد الشيخي
