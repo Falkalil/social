@@ -255,7 +255,7 @@ function wheel(B) {
     const target = -Math.PI / 2 - (k + .5) / n * 2 * Math.PI, base = ang - (ang % (2 * Math.PI)), end = base + 2 * Math.PI * (6 + Math.floor(Math.random() * 3)) + ((target - base) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
     const st = ang, t0 = performance.now(), D = 4800; let lastSeg = -1;
     const f = now => { const p = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - p, 4); ang = st + (end - st) * e; draw(); const seg = Math.floor(((-(ang + Math.PI / 2)) / (2 * Math.PI) * n % n + n) % n); if (seg !== lastSeg) { lastSeg = seg; beep(1200, .03, 'square', .05); }
-      if (p < 1) requestAnimationFrame(f); else { spinning = false; const name = L[k]; winnerPop(B, name); if ($('.chk input', B).checked) used.push(name); setTimeout(draw, 50); } };
+      if (p < 1) requestAnimationFrame(f); else { spinning = false; const name = L[k]; winnerPop(B, name); { const ci = $('.chk input', B); if (ci && ci.checked) used.push(name); } setTimeout(draw, 50); } };
     requestAnimationFrame(f); };
   $('.wspin', B).onclick = spin; cv.onclick = spin; $('.chk input', B).onchange = e => store.set('wrem', e.target.checked); $('[data-a="reset"]', B).onclick = () => { used = []; draw(); };
   draw();
