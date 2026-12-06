@@ -1,5 +1,5 @@
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import * as THREE from './three.module.min.js';
+import { OrbitControls } from './addons/controls/OrbitControls.js';
 import { realRenderer, realScene } from './kit3d.js';
 import { BUILD as MB } from './models.js';
 import { BOOK, TOC, MODELS, LESSONS as LZ, toPdf, toPrinted } from './data.js';

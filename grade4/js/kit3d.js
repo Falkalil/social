@@ -1,5 +1,5 @@
 // أدوات مشتركة لبناء المجسّمات
-import * as THREE from 'three';
+import * as THREE from './three.module.min.js';
 export { THREE };
 
 /* ── واقعيّة: خريطةُ نتوءاتٍ دقيقةٍ مشتركة + بيئةُ إضاءةِ استوديو ── */
