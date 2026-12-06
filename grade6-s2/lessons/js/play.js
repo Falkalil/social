@@ -250,7 +250,7 @@ function wheel(B) {
   const draw = () => { const L = avail(), n = L.length, R = 310; cx.clearRect(0, 0, 640, 640); cx.save(); cx.translate(320, 320); cx.rotate(ang);
     L.forEach((name, i) => { const a0 = i / n * 2 * Math.PI, a1 = (i + 1) / n * 2 * Math.PI; cx.beginPath(); cx.moveTo(0, 0); cx.arc(0, 0, R, a0, a1); cx.fillStyle = cols[i % cols.length] + (n > 16 && i % 2 ? 'cc' : ''); cx.fill(); cx.strokeStyle = '#fff'; cx.lineWidth = 2; cx.stroke();
       cx.save(); cx.rotate((a0 + a1) / 2); cx.fillStyle = '#fff'; cx.font = `800 ${n > 30 ? 15 : n > 18 ? 19 : 24}px Tajawal, sans-serif`; cx.textAlign = 'right'; cx.textBaseline = 'middle'; cx.shadowColor = '#0006'; cx.shadowBlur = 3; cx.fillText(name.length > 16 ? name.slice(0, 15) + '…' : name, R - 16, 0); cx.restore(); });
-    cx.restore(); cx.beginPath(); cx.arc(320, 320, 34, 0, 7); cx.fillStyle = '#fff'; cx.fill(); $('#wleft', B).textContent = `المتبقّي: ${AR(n)} من ${AR(list.length)}`; };
+    cx.restore(); cx.beginPath(); cx.arc(320, 320, 34, 0, 7); cx.fillStyle = '#fff'; cx.fill(); const wl = $('#wleft', B); if (wl) wl.textContent = `المتبقّي: ${AR(n)} من ${AR(list.length)}`; };
   const spin = () => { const L = avail(); if (spinning || !L.length) return; spinning = true; const n = L.length, k = Math.floor(Math.random() * n);
     const target = -Math.PI / 2 - (k + .5) / n * 2 * Math.PI, base = ang - (ang % (2 * Math.PI)), end = base + 2 * Math.PI * (6 + Math.floor(Math.random() * 3)) + ((target - base) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
     const st = ang, t0 = performance.now(), D = 4800; let lastSeg = -1;
@@ -265,7 +265,7 @@ function picker(B) {
   B.innerHTML = `<div class="pk"><div class="pkcard">؟</div></div><div class="row c"><span>عدد الطلاب:</span><select id="pkn">${[1, 2, 3, 4, 5].map(i => `<option>${AR(i)}</option>`).join('')}</select><button class="btn" data-a="go">🎲 اخترْ</button><button class="btn s sm" data-a="reset">↺</button></div><div class="pkres"></div>`;
   $('[data-a="reset"]', B).onclick = () => { used = []; $('.pkres', B).innerHTML = ''; };
   $('[data-a="go"]', B).onclick = () => { const k = $('#pkn', B).selectedIndex + 1; let av = list.filter(n => !used.includes(n)); if (av.length < k) { used = []; av = list.slice(); } const ch = shuf(av).slice(0, k); const c = $('.pkcard', B); let i = 0;
-    const iv = setInterval(() => { c.textContent = pick(list); c.classList.toggle('fl'); beep(500 + i * 25, .04, 'square', .04); if (++i > 22) { clearInterval(iv); c.textContent = ch.join('، '); c.classList.add('win'); setTimeout(() => c.classList.remove('win'), 900); used.push(...ch); fanfare(); $('.pkres', B).innerHTML = `<p class="meta">اختيرَ سابقًا: ${used.map(n => `<span class="pill">${n}</span>`).join(' ')}</p>`; } }, 70 + i); };
+    const iv = setInterval(() => { c.textContent = pick(list); c.classList.toggle('fl'); beep(500 + i * 25, .04, 'square', .04); if (++i > 22) { clearInterval(iv); c.textContent = ch.join('، '); c.classList.add('win'); setTimeout(() => c.classList.remove('win'), 900); used.push(...ch); fanfare(); if ($('.pkres', B)) $('.pkres', B).innerHTML = `<p class="meta">اختيرَ سابقًا: ${used.map(n => `<span class="pill">${n}</span>`).join(' ')}</p>`; } }, 70 + i); };
 }
 function groups(B) {
   B.innerHTML = `<div class="row c"><span>عدد المجموعات:</span><select id="gn">${[2, 3, 4, 5, 6, 7, 8].map(i => `<option value="${i}" ${i === store.get('gcount', 4) ? 'selected' : ''}>${AR(i)}</option>`).join('')}</select><button class="btn" data-a="go">👥 وزّعِ الطلاب</button></div><div class="grps"></div>`;

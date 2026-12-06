@@ -61,7 +61,7 @@ button{font-family:inherit;cursor:pointer}
 .face.back{transform:rotateY(180deg)}
 .face .shade{position:absolute;inset:0;pointer-events:none;z-index:30}
 /* ── شريط الأدوات ── */
-#bar{position:fixed;left:0;right:0;bottom:0;padding:8px 10px calc(8px + var(--safeB));display:flex;align-items:center;justify-content:center;gap:6px;z-index:30;background:linear-gradient(0deg,rgba(25,15,8,.85),rgba(25,15,8,.55));backdrop-filter:blur(6px)}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:8px 10px calc(8px + var(--safeB));display:flex;align-items:center;justify-content:center;gap:6px;z-index:30;background:linear-gradient(0deg,rgba(25,15,8,.85),rgba(25,15,8,.55));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .tb{border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:12px;height:44px;min-width:44px;padding:0 12px;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700}
 .tb:active{transform:scale(.96)}.tb.on{background:var(--accent)}
 .tb svg{width:22px;height:22px;flex:none}
@@ -92,7 +92,7 @@ button{font-family:inherit;cursor:pointer}
 #zoom .zin img{display:block;background:#fff;box-shadow:0 4px 20px #000}
 /* ── المجسّم المرفوع ── */
 #lift{position:fixed;inset:0;z-index:80;display:none}
-#lift .back{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(40,28,16,.55),rgba(10,6,3,.88));backdrop-filter:blur(3px);opacity:0;transition:opacity .5s}
+#lift .back{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(40,28,16,.55),rgba(10,6,3,.88));-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .5s}
 #lift.show .back{opacity:1}
 #v3{position:absolute;inset:0;transform-origin:0 0;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 #v3 canvas{display:block;width:100%;height:100%;touch-action:none}
